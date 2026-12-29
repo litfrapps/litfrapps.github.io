@@ -4,98 +4,289 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Privacy Policy — e-pon</title>
+    <meta
+      name="description"
+      content="e-pon is a 100% offline, local-first personal money tracker. No accounts, no cloud sync, no ads, and no analytics."
+    />
     <style>
       :root {
         color-scheme: dark;
         --bg: #141312;
+        --recessed: #1a1816;
         --card: #211f1d;
-        --header: #2a2724;
+        --tile: #2c2926;
+        --divider: #2d2a27;
         --pine: #14533c;
+        --pine-rule: #1e6a4e;
+        --mint: #58c495;
+        --sage: #bfe6d4;
         --ink: #f4efe6;
         --cream: #faf7f0;
         --muted: #b2aa9e;
-        --divider: #2d2a27;
+        --subtle: #a39b8f;
       }
+
       * {
         box-sizing: border-box;
       }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      ::selection {
+        background: var(--pine);
+        color: var(--cream);
+      }
+
       body {
         margin: 0;
         background: var(--bg);
         color: var(--ink);
-        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-        line-height: 1.6;
-        padding: 24px 16px 48px;
-      }
-      main {
-        max-width: 680px;
-        margin: 0 auto;
-        display: grid;
-        gap: 16px;
-      }
-      .hero {
-        background: var(--pine);
-        color: var(--cream);
-        border-radius: 20px;
-        padding: 24px;
-      }
-      .hero h1 {
-        margin: 0 0 6px;
-        font-size: 28px;
-        letter-spacing: -0.02em;
-      }
-      .hero p {
-        margin: 0;
-        color: #bfe6d4;
-        font-size: 14px;
-      }
-      section {
-        background: var(--card);
-        border-radius: 18px;
-        overflow: hidden;
-      }
-      section h2 {
-        margin: 0;
-        padding: 12px 18px;
-        background: var(--header);
+        font-family: 'Albert Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
         font-size: 15px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
       }
-      .body {
-        padding: 16px 18px;
-        font-size: 14px;
-        color: var(--muted);
+
+      a {
+        color: var(--mint);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+        transition: opacity 160ms ease;
       }
-      .body p {
-        margin: 0 0 10px;
+
+      a:hover {
+        opacity: 0.82;
       }
-      .body p:last-child {
-        margin-bottom: 0;
+
+      a:focus-visible {
+        outline: 2px solid var(--mint);
+        outline-offset: 3px;
+        border-radius: 4px;
       }
-      .body ul {
-        margin: 0;
-        padding-left: 18px;
-      }
-      .body li {
-        margin-bottom: 6px;
-      }
+
       strong {
         color: var(--ink);
+        font-weight: 600;
       }
-      a {
-        color: #58c495;
+
+      code {
+        background: var(--tile);
+        color: var(--ink);
+        padding: 2px 7px;
+        border-radius: 6px;
+        font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+        font-size: 0.86em;
+      }
+
+      /* Full-spanning Deep Pine top rectangle */
+      .hero {
+        width: 100%;
+        background: var(--pine);
+        color: var(--cream);
+        border-bottom: 1px solid var(--pine-rule);
+      }
+
+      .hero-inner {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 48px 32px 32px;
+      }
+
+      .hero h1 {
+        margin: 0 0 12px;
+        font-size: clamp(28px, 4vw, 38px);
+        font-weight: 800;
+        letter-spacing: -0.028em;
+        line-height: 1.12;
+        color: var(--cream);
+        text-wrap: balance;
+      }
+
+      .hero-lead {
+        margin: 0 0 26px;
+        max-width: 60ch;
+        font-size: 16px;
+        line-height: 1.55;
+        color: var(--sage);
+        text-wrap: pretty;
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 28px;
+        padding-top: 16px;
+        border-top: 1px solid var(--pine-rule);
+        font-size: 13px;
+        color: var(--sage);
+      }
+
+      .hero-meta strong {
+        color: var(--cream);
+        font-weight: 600;
+      }
+
+      .hero-meta a {
+        color: var(--cream);
+      }
+
+      /* Editorial Ledger body */
+      .ledger {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 12px 32px 72px;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: 14px 44px;
+        padding: 32px 0;
+        border-bottom: 1px solid var(--divider);
+        align-items: start;
+      }
+
+      .row:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .row-head h2 {
+        margin: 0 0 4px;
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.35;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+
+      .row-summary {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--subtle);
+      }
+
+      .row-body {
+        max-width: 65ch;
+        color: var(--muted);
+        text-wrap: pretty;
+      }
+
+      .row-body p {
+        margin: 0 0 12px;
+      }
+
+      .row-body p:last-child {
+        margin-bottom: 0;
+      }
+
+      .row-body ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+
+      .row-body li {
+        margin-bottom: 12px;
+      }
+
+      .row-body li:last-child {
+        margin-bottom: 0;
+      }
+
+      .row-body li::marker {
+        color: var(--subtle);
+      }
+
+      .footer {
+        border-top: 1px solid var(--divider);
+        background: var(--recessed);
+      }
+
+      .footer-inner {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 20px 32px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 20px;
+        font-size: 12px;
+        color: var(--subtle);
+      }
+
+      @media (max-width: 760px) {
+        .hero-inner {
+          padding: 32px 20px 24px;
+        }
+
+        .hero-lead {
+          font-size: 15px;
+          margin-bottom: 20px;
+        }
+
+        .ledger {
+          padding: 4px 20px 52px;
+        }
+
+        .row {
+          grid-template-columns: 1fr;
+          gap: 10px;
+          padding: 24px 0;
+        }
+
+        .footer-inner {
+          padding: 18px 20px;
+        }
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+          color: #1c1a17;
+        }
+        .hero {
+          background: #14533c;
+          color: #ffffff;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .row-body,
+        .row-summary,
+        .footer-inner {
+          color: #44403a;
+        }
       }
     </style>
   </head>
   <body>
-    <main>
-      <header class="hero">
+    <header class="hero">
+      <div class="hero-inner">
         <h1>e-pon Privacy Policy</h1>
-        <p>Effective date: December 30, 2026 · Developer: litfrapps</p>
-      </header>
+        <p class="hero-lead">
+          Offline-first personal money tracker for Android. Built to keep your balances and history
+          private on your device.
+        </p>
+        <div class="hero-meta">
+          <span><strong>Effective:</strong> December 30, 2026</span>
+          <span><strong>Developer:</strong> litfrapps</span>
+          <span><strong>Contact:</strong> <a href="mailto:litfrapps@gmail.com">litfrapps@gmail.com</a></span>
+        </div>
+      </div>
+    </header>
 
-      <section>
-        <h2>Summary</h2>
-        <div class="body">
+    <main class="ledger">
+      <section class="row" id="summary">
+        <div class="row-head">
+          <h2>Summary</h2>
+          <p class="row-summary">Local-only by design</p>
+        </div>
+        <div class="row-body">
           <p>
             <strong>e-pon does not collect, transmit, sell, or share your personal or financial data.</strong>
             All buckets, accounts, balances, transactions, budgets, savings goals, and utang (IOU)
@@ -104,9 +295,12 @@
         </div>
       </section>
 
-      <section>
-        <h2>Data Storage &amp; Backups</h2>
-        <div class="body">
+      <section class="row" id="storage">
+        <div class="row-head">
+          <h2>Data Storage &amp; Backups</h2>
+          <p class="row-summary">Manual exports, cloud auto-backup off</p>
+        </div>
+        <div class="row-body">
           <ul>
             <li>
               <strong>Local-only storage:</strong> Your ledger stays on your phone inside local app
@@ -122,9 +316,12 @@
         </div>
       </section>
 
-      <section>
-        <h2>Permissions &amp; Device Features</h2>
-        <div class="body">
+      <section class="row" id="permissions">
+        <div class="row-head">
+          <h2>Permissions &amp; Device Features</h2>
+          <p class="row-summary">Optional lock &amp; local reminders</p>
+        </div>
+        <div class="row-body">
           <ul>
             <li>
               <strong>Biometrics / Device PIN (optional):</strong> Used solely by the operating
@@ -139,9 +336,12 @@
         </div>
       </section>
 
-      <section>
-        <h2>Third-Party Services, Ads &amp; Analytics</h2>
-        <div class="body">
+      <section class="row" id="third-party">
+        <div class="row-head">
+          <h2>Third-Party Services, Ads &amp; Analytics</h2>
+          <p class="row-summary">Zero trackers or ad SDKs</p>
+        </div>
+        <div class="row-body">
           <p>
             e-pon contains <strong>no advertisements</strong>, <strong>no analytics SDKs</strong>,
             <strong>no crash telemetry</strong>, and <strong>no user accounts</strong>. Google Play
@@ -151,9 +351,12 @@
         </div>
       </section>
 
-      <section>
-        <h2>Children's Privacy</h2>
-        <div class="body">
+      <section class="row" id="children">
+        <div class="row-head">
+          <h2>Children's Privacy</h2>
+          <p class="row-summary">General personal utility</p>
+        </div>
+        <div class="row-body">
           <p>
             e-pon is a general personal finance utility and does not knowingly collect personal
             information from children or any other users.
@@ -161,9 +364,12 @@
         </div>
       </section>
 
-      <section>
-        <h2>Changes &amp; Contact</h2>
-        <div class="body">
+      <section class="row" id="contact">
+        <div class="row-head">
+          <h2>Changes &amp; Contact</h2>
+          <p class="row-summary">Policy updates &amp; developer email</p>
+        </div>
+        <div class="row-body">
           <p>
             If future optional features (such as paid upgrades via Google Play Billing) change how
             data is handled, this policy will be updated before those changes take effect.
@@ -175,5 +381,12 @@
         </div>
       </section>
     </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>e-pon · Offline personal money tracker</span>
+        <span>litfrapps · <a href="mailto:litfrapps@gmail.com">litfrapps@gmail.com</a></span>
+      </div>
+    </footer>
   </body>
 </html>
